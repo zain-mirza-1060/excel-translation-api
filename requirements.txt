@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+gunicorn==21.2.0
+pydantic
+pydantic-settings
+pymongo
+requests
+pandas
+openpyxl
+python-dotenv
+python-multipart
+numpy
+
+# CuddlyNest Utils (Parameter Store client)
+git+https://x-bitbucket-api-token-auth:ATATT3xFfGF0N_h7TCxUp8JSsqcXVCVw-9sFKClXPhKhOVagaw3oUdzeqHhoBg_fFkG7quH8Y13kAyuOvxNIok1P9Fvv5UVS1O0z0nru1AmT7rtn5Yuo0abkX-lUg1BHw1JwB0Zt-uUTPR37ld2vJP73-y98vaPRMRyXHdvO3rG0xXyLIMoBAQw=C47F5C98@bitbucket.org/cuddlynest/cuddly-nest-utils.git@master
