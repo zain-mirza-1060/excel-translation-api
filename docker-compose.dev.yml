@@ -1,0 +1,35 @@
+services:
+  mcp-server:
+    build: .
+    container_name: cn_static_translation_dev
+    env_file:
+      - .env
+    volumes:
+      - ./src:/app/src
+      - ./environments:/app/environments
+      - ./app.py:/app/app.py
+      - ./start-dev.sh:/app/start-dev.sh
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+      - MONGO_HOST=host.docker.internal
+    command: ["./start-dev.sh"]
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 1G
+    networks:
+      - mcp-network-dev
+
+networks:
+  mcp-network-dev:
+    driver: bridge
+
+
+

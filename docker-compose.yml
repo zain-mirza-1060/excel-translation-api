@@ -1,0 +1,35 @@
+services:
+  mcp-server:
+    build: .
+    container_name: cn_static_translation
+    env_file:
+      - .env
+    volumes:
+      - ./src:/app/src
+      - ./environments:/app/environments
+    ports:
+      - "8000:8000"  # FastAPI server runs on port 8000
+    environment:
+      - PYTHONPATH=/app
+      - MONGO_HOST=host.docker.internal
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 6G
+        reservations:
+          cpus: '2'
+          memory: 3G
+    networks:
+      - mcp-network
+
+networks:
+  mcp-network:
+    driver: bridge
